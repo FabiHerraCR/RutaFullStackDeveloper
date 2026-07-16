@@ -84,3 +84,40 @@ if (estudianteAgregado) {
 } else {
   console.log("No se pudo agregar: la cédula ya existe.");
 }
+
+
+function editarEstudiante(listaEstudiantes, cedulaBuscada, nuevoNombre, nuevadEdad, nuevoEstado){
+  const posicionEstudiante = listaEstudiantes.findIndex((estudiante) => {
+    return estudiante.cedula === cedulaBuscada;
+  });
+
+  if(posicionEstudiante === -1){
+    return false;
+  } else{
+    listaEstudiantes[posicionEstudiante].nombre = nuevoNombre;
+    listaEstudiantes[posicionEstudiante].edad = nuevadEdad;
+    listaEstudiantes[posicionEstudiante].activo = nuevoEstado;
+
+    return true;
+  }
+}
+
+
+
+// Probar funcion de editar:
+
+const estudianteEditado = editarEstudiante(
+  estudiantes,
+  "987654321",
+  "Carlos Ramírez",
+  21,
+  false
+);
+
+if (estudianteEditado) {
+  console.log("Estudiante actualizado correctamente.");
+} else {
+  console.log("No se encontró el estudiante que desea editar.");
+}
+
+mostrarEstudiantes(estudiantes);
