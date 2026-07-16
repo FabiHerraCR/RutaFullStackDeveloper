@@ -34,6 +34,7 @@ function mostrarEstudiantes(listaEstudiantes) {
 
 // mostrarEstudiantes(estudiantes);
 
+
 // Función para buscar por cédula
 function buscarEstudiantePorCedula(listaEstudiantes, cedulaBuscada) {
   const estudianteEncontrado = listaEstudiantes.find((estudiante) => {
@@ -52,6 +53,8 @@ if (resultadoBusqueda) {
 } else {
   console.log("No se encontró ningún estudiante.");
 }
+
+
 
 // Verificar si la cedula existe en la lista de estudiantes y agregar estudiante
 
@@ -85,6 +88,9 @@ if (estudianteAgregado) {
   console.log("No se pudo agregar: la cédula ya existe.");
 }
 
+
+
+// Funcion para editar estudiante
 
 function editarEstudiante(listaEstudiantes, cedulaBuscada, nuevoNombre, nuevadEdad, nuevoEstado){
   const posicionEstudiante = listaEstudiantes.findIndex((estudiante) => {
@@ -121,3 +127,53 @@ if (estudianteEditado) {
 }
 
 mostrarEstudiantes(estudiantes);
+
+
+
+// Funcion eliminar estudiante
+function eliminarEstudiante(listaEstudiates, cedulaBuscada){
+  const posicionEstudiante = listaEstudiates.findIndex((estudiante) =>{
+    return estudiante.cedula === cedulaBuscada;
+  });
+
+  if(posicionEstudiante === -1){
+    return null;
+  } else {
+    const estudianteEliminado = listaEstudiates[posicionEstudiante];
+    listaEstudiates.splice(posicionEstudiante, 1);
+
+    return estudianteEliminado;
+  }
+}
+
+// Probar eliminar
+const resultadoEliminacion = eliminarEstudiante(
+  estudiantes,
+  "555555555"
+);
+
+if (resultadoEliminacion) {
+  console.log("Estudiante eliminado correctamente.");
+  console.log(`Nombre: ${resultadoEliminacion.nombre}`);
+  console.log(`Cédula: ${resultadoEliminacion.cedula}`);
+} else {
+  console.log("No se encontró el estudiante que desea eliminar.");
+}
+
+mostrarEstudiantes(estudiantes);
+
+
+
+// Funcion para mostrar datos de u estudiante
+function mostrarEstudiante(estudiante) {
+  if (estudiante) {
+    console.log("----- DATOS DEL ESTUDIANTE -----");
+    console.log(`Nombre: ${estudiante.nombre}`);
+    console.log(`Edad: ${estudiante.edad}`);
+    console.log(`Cédula: ${estudiante.cedula}`);
+    console.log(`Activo: ${estudiante.activo}`);
+  } else {
+    console.log("No se encontró ningún estudiante.");
+    return false;
+  }
+}
