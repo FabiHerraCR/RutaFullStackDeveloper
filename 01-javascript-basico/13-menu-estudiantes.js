@@ -1,3 +1,5 @@
+const readline = require("node:readline"); // Cargar herramienta integrada para leer info escrita en terminal
+
 const estudiantes = [
   {
     nombre: "Fabi",
@@ -138,23 +140,62 @@ function mostrarMenu() {
 }
 
 // Funcion para ejecutar la opcion
-function ejecutarOpcion(opcion) {
+function ejecutarOpcion(opcion, r1) {
   switch (opcion) {
     case 1:
-      console.log("Seleccionaste: Agregar estudiante");
+      r1.question("Digite el nombre: ", (nombreIngresado) => {
+       r1.question("Digite la edad: ", (edadIngresada) => {
+        r1.question("Digite la cédula: ", (cedulaIngresada) => {
+          //Crear el objeto del nuevo estudiante:
+          const nuevoEstudiante = {
+            nombre: nombreIngresado,
+            edad: Number(edadIngresada),
+            cedula: cedulaIngresada,
+            activo: true,
+          };
+
+          const estudianteAgregado = agregarEstudiante(estudiantes, nuevoEstudiante);
+
+          if(estudianteAgregado){
+            console.log("Estudiante agregado correctamente.");
+            mostrarEstudiantes(estudiantes);
+          } else {
+            console.log("No se pudo agregar: la cédula ya existe.");
+          }
+
+          r1.close();
+        });
+       });
+      });
+      
       break;
+
     case 2:
       mostrarEstudiantes(estudiantes);
       break;
+
     case 3:
-      console.log("Seleccionaste: Buscar estudiante");
+      r1.question("Digite la cédula del estudiante: ", (cedulaIngresada) => {
+        const estudianteEncontrado = buscarEstudiantePorCedula(
+          estudiantes,
+          cedulaIngresada,
+        );
+
+        mostrarEstudiante(estudianteEncontrado);
+
+        r1.close();
+      });
+
       break;
+
     case 4:
       console.log("Seleccionaste: Editar estudiante");
       break;
+
     case 5:
       console.log("Seleccionaste: Eliminar estudiante");
       break;
+
     case 6:
       console.log("Saliendo del sistema...");
       break;
@@ -165,8 +206,29 @@ function ejecutarOpcion(opcion) {
   }
 }
 
-const opcionSeleccionada = 2;
+/* const opcionSeleccionada = 2;
 
 mostrarMenu();
 console.log(`Opción seleccionada: ${opcionSeleccionada}`);
-ejecutarOpcion(opcionSeleccionada);
+ejecutarOpcion(opcionSeleccionada); */
+
+// Interfaz: se debe crear para poder leer y mostrar datos recibidos desde la terminal
+
+// Leer datos del usuario creando interfaz:
+const r1 = readline.createInterface({
+  input: process.stdin, // Recibe Info
+  output: process.stdout, // Mostrar Info en terminal
+});
+
+// Preguntar la opción:
+mostrarMenu();
+
+
+// Pedir opcion al usuario
+r1.question("Seleccione una opción: ", (respuesta) => {
+  const opcionSeleccionada = Number(respuesta);
+
+  console.log(`Ópcion seleccionada: ${opcionSeleccionada}`);
+
+  ejecutarOpcion(opcionSeleccionada, r1);
+});
